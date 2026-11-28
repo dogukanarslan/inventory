@@ -1,7 +1,8 @@
-from django.urls import path
+from rest_framework.routers import SimpleRouter
 
-from inventory.views import InventoryView
+from inventory.views import InventoryViewSet
 
-urlpatterns = [
-    path("", InventoryView.as_view()),
-]
+router = SimpleRouter()
+router.register("", InventoryViewSet, basename="inventory")
+
+urlpatterns = router.urls
