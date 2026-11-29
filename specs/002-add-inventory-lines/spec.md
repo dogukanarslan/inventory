@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-29
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Add inventory lines to each inventory. They should have a name, description, price, and slot so that users can know the space that it takes in the inventory"
 

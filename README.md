@@ -17,3 +17,12 @@ cp .env.example .env
 python manage.py migrate
 python manage.py runserver
 ```
+
+## Development
+
+Format and lint with ruff (configured in `pyproject.toml`):
+
+```bash
+ruff format
+ruff check
+```

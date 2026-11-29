@@ -1,13 +1,46 @@
 from rest_framework.exceptions import ValidationError
 from rest_framework.serializers import ModelSerializer
 
-from inventory.models import Inventory
+from inventory.models import Inventory, InventoryLine
+from inventory.services import line_name_exists
+
+
+class InventoryLineSerializer(ModelSerializer):
+    class Meta:
+        model = InventoryLine
+        fields = [
+            "id",
+            "name",
+            "description",
+            "price",
+            "slots",
+            "created_at",
+            "updated_at",
+        ]
+        read_only_fields = ["created_at", "updated_at"]
+
+    def validate_name(self, value):
+        name = value.strip()
+        if not name:
+            raise ValidationError("Name must not be empty.")
+
+        inventory = self.context.get("inventory")
+        if inventory is not None and line_name_exists(
+            inventory, name, exclude_pk=getattr(self.instance, "pk", None)
+        ):
+            raise ValidationError(
+                "You already have a line with this name in this inventory."
+            )
+
+        return value
 
 
 class InventorySerializer(ModelSerializer):
+    lines = InventoryLineSerializer(many=True, read_only=True)
+
     class Meta:
         model = Inventory
-        fields = ["id", "title", "description", "created_at", "updated_at"]
+        fields = ["id", "title", "description", "lines", "created_at", "updated_at"]
         read_only_fields = ["created_at", "updated_at"]
 
     def validate_title(self, value):

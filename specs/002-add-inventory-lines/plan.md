@@ -12,7 +12,7 @@ Add customer-owned lines to inventories. Each line records a name, optional desc
 
 **Language/Version**: Python 3.13 (venv reports 3.13.5; README requires 3.13+)
 
-**Primary Dependencies**: Django 6.1.3, djangorestframework 3.18.3, django-environ 0.14.0, psycopg 3.3.9; ruff for formatting/linting (dev tool)
+**Primary Dependencies**: Django 6.1.3, djangorestframework 3.18.3, django-environ 0.14.0, psycopg 3.3.9, ruff 0.17.6 (dev tool, added with user approval)
 
 **Storage**: PostgreSQL, configured via environment variables (`DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`)
 
@@ -24,7 +24,7 @@ Add customer-owned lines to inventories. Each line records a name, optional desc
 
 **Performance Goals**: No numeric latency or throughput target is defined in the spec. Verify that line list/detail responses remain within normal interactive web expectations during manual validation; see [research.md](research.md).
 
-**Constraints**: Session authentication only; every queryset scoped to the requesting customer; additive, unversioned API changes only; safe migrations (never edit applied migrations); no new dependencies; secrets from environment variables; thin views with logic in models/services; format and lint with ruff.
+**Constraints**: Session authentication only; every queryset scoped to the requesting customer; additive, unversioned API changes only; safe migrations (never edit applied migrations); no new runtime dependencies (ruff added as an approved dev tool); secrets from environment variables; thin views with logic in models/services; format and lint with ruff.
 
 **Scale/Scope**: One customer owns many inventories; each inventory holds zero or more lines. No cross-inventory line listing, search, filtering, sorting, or pagination. No inventory capacity limit is defined; slot counts are informational only.
 
@@ -39,7 +39,7 @@ Add customer-owned lines to inventories. Each line records a name, optional desc
 | III. Stable API Contract | New nested endpoints and an additional `lines` field only; existing fields and endpoints unchanged | Pass |
 | IV. Customer Data Isolation | Line querysets filtered by `inventory__owner`; parent inventory resolved only for its owner; 404 for others | Pass |
 | V. Safe Migrations | New additive migration generated with `makemigrations`; migrations 0001/0002 untouched | Pass |
-| Python/Django/DRF/PostgreSQL; no new deps; env secrets | Use existing stack and configuration unchanged | Pass |
+| Python/Django/DRF/PostgreSQL; env secrets; no new runtime deps | Use existing stack unchanged; ruff added as an approved dev tool | Pass |
 | Extensible inventory model | Lines are a separate related model, not fields embedded in `Inventory` | Pass |
 | Automated tests out of scope | Verification documented in `quickstart.md`; no test framework added | Pass |
 
@@ -63,6 +63,7 @@ specs/002-add-inventory-lines/
 ### Source Code (repository root)
 
 ```text
+pyproject.toml            # New: minimal ruff configuration (ignores Django RUF012 false positives)
 config/
 ├── settings.py          # Unchanged; existing DRF session auth and permissions
 └── urls.py              # Unchanged; already includes inventory.urls at /inventory/
@@ -84,4 +85,4 @@ inventory/
 
 ## Complexity Tracking
 
-No constitution violations; no complexity exceptions are needed.
+No runtime-dependency or architecture exceptions. Ruff was added as a dev dependency with explicit user approval; its only configuration is an ignore for Django's `RUF012` false positives on `Meta` classes and migrations.

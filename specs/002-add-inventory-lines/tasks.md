@@ -33,8 +33,8 @@ This is a single Django project at the repository root:
 
 **Purpose**: Confirm the existing project matches the implementation plan and record tooling expectations.
 
-- [ ] T001 Verify existing Django/DRF/PostgreSQL setup and dependency versions in `requirements.txt`, `config/settings.py`, and `.env.example` match plan.md Technical Context (Python 3.13, Django 6.1.3, DRF 3.18.3, psycopg 3.3.9)
-- [ ] T002 [P] Add ruff format/check instructions to `README.md` per plan.md and the project constitution
+- [X] T001 Verify existing Django/DRF/PostgreSQL setup and dependency versions in `requirements.txt`, `config/settings.py`, and `.env.example` match plan.md Technical Context (Python 3.13, Django 6.1.3, DRF 3.18.3, psycopg 3.3.9)
+- [X] T002 [P] Add ruff format/check instructions to `README.md` per plan.md and the project constitution
 
 ---
 
@@ -44,10 +44,10 @@ This is a single Django project at the repository root:
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T003 Add `InventoryLine` model in `inventory/models.py` with `InventoryLine.inventory` (data-model.md), `InventoryLine.name` (data-model.md), `InventoryLine.description` (data-model.md), `InventoryLine.price` (data-model.md), `InventoryLine.slots` (data-model.md), `InventoryLine.created_at` (data-model.md), and `InventoryLine.updated_at` (data-model.md), including case-insensitive uniqueness of name per inventory
-- [ ] T004 [P] Create `inventory/services.py` with owned-inventory lookup and duplicate-line-name helpers per `research.md` and `plan.md`
-- [ ] T005 Generate and review the additive migration in `inventory/migrations/0003_inventoryline.py` per `plan.md`; do not modify `inventory/migrations/0001_initial.py` or `inventory/migrations/0002_alter_inventory_options_inventory_created_at_and_more.py` (depends on T003)
-- [ ] T006 [P] Add nested line URL paths in `inventory/urls.py` per `contracts/inventory-lines.md`
+- [X] T003 Add `InventoryLine` model in `inventory/models.py` with `InventoryLine.inventory` (data-model.md), `InventoryLine.name` (data-model.md), `InventoryLine.description` (data-model.md), `InventoryLine.price` (data-model.md), `InventoryLine.slots` (data-model.md), `InventoryLine.created_at` (data-model.md), and `InventoryLine.updated_at` (data-model.md), including case-insensitive uniqueness of name per inventory
+- [X] T004 [P] Create `inventory/services.py` with owned-inventory lookup and duplicate-line-name helpers per `research.md` and `plan.md`
+- [X] T005 Generate and review the additive migration in `inventory/migrations/0003_inventoryline.py` per `plan.md`; do not modify `inventory/migrations/0001_initial.py` or `inventory/migrations/0002_alter_inventory_options_inventory_created_at_and_more.py` (depends on T003)
+- [X] T006 [P] Add nested line URL paths in `inventory/urls.py` per `contracts/inventory-lines.md`
 
 **Checkpoint**: Foundation ready — user story implementation can now begin.
 
@@ -61,9 +61,9 @@ This is a single Django project at the repository root:
 
 ### Implementation for User Story 1
 
-- [ ] T007 [P] [US1] Add `InventoryLineSerializer` in `inventory/serializers.py` with validation for `InventoryLine.name` (data-model.md), `InventoryLine.description` (data-model.md), `InventoryLine.price` (data-model.md), and `InventoryLine.slots` (data-model.md) per `contracts/inventory-lines.md`
-- [ ] T008 [US1] Implement owner-scoped `list`, `create`, and `retrieve` actions in `InventoryLineViewSet` in `inventory/views.py`, resolving the parent inventory through `inventory/services.py` (depends on T004, T006, T007)
-- [ ] T009 [US1] Include the read-only `lines` array in `InventorySerializer` in `inventory/serializers.py` per FR-009 and `contracts/inventory-lines.md` (depends on T007)
+- [X] T007 [P] [US1] Add `InventoryLineSerializer` in `inventory/serializers.py` with validation for `InventoryLine.name` (data-model.md), `InventoryLine.description` (data-model.md), `InventoryLine.price` (data-model.md), and `InventoryLine.slots` (data-model.md) per `contracts/inventory-lines.md`
+- [X] T008 [US1] Implement owner-scoped `list`, `create`, and `retrieve` actions in `InventoryLineViewSet` in `inventory/views.py`, resolving the parent inventory through `inventory/services.py` (depends on T004, T006, T007)
+- [X] T009 [US1] Include the read-only `lines` array in `InventorySerializer` in `inventory/serializers.py` per FR-009 and `contracts/inventory-lines.md` (depends on T007)
 
 **Checkpoint**: User Story 1 is fully functional and independently testable via quickstart scenarios 1–4 and 7–10.
 
@@ -77,9 +77,9 @@ This is a single Django project at the repository root:
 
 ### Implementation for User Story 2
 
-- [ ] T010 [US2] Implement `update`, `partial_update`, and `destroy` actions in `InventoryLineViewSet` in `inventory/views.py` per FR-007, FR-008, and FR-010 (depends on T008)
-- [ ] T011 [US2] Update duplicate-name validation to exclude the current line on update in `inventory/services.py` and `inventory/serializers.py` per FR-004 and FR-007 (depends on T004, T007)
-- [ ] T012 [US2] Verify cascade delete behavior for `InventoryLine.inventory` in `inventory/models.py` and `inventory/migrations/0003_inventoryline.py` per FR-011 (depends on T003, T005)
+- [X] T010 [US2] Implement `update`, `partial_update`, and `destroy` actions in `InventoryLineViewSet` in `inventory/views.py` per FR-007, FR-008, and FR-010 (depends on T008)
+- [X] T011 [US2] Update duplicate-name validation to exclude the current line on update in `inventory/services.py` and `inventory/serializers.py` per FR-004 and FR-007 (depends on T004, T007)
+- [X] T012 [US2] Verify cascade delete behavior for `InventoryLine.inventory` in `inventory/models.py` and `inventory/migrations/0003_inventoryline.py` per FR-011 (depends on T003, T005)
 
 **Checkpoint**: User Stories 1 and 2 are both independently functional.
 
@@ -89,10 +89,10 @@ This is a single Django project at the repository root:
 
 **Purpose**: Final consistency, formatting, and manual verification.
 
-- [ ] T013 [P] Run `ruff format` and `ruff check` on changed files in `inventory/` per `plan.md`
-- [ ] T014 Run the end-to-end validation scenarios in `quickstart.md`
-- [ ] T015 [P] Confirm `requirements.txt` remains unchanged per `plan.md` (no new dependencies)
-- [ ] T016 Review the Constitution Check gates in `plan.md` after implementation
+- [X] T013 [P] Run `ruff format` and `ruff check` on changed files in `inventory/` per `plan.md`
+- [X] T014 Run the end-to-end validation scenarios in `quickstart.md`
+- [X] T015 [P] Confirm `requirements.txt` contains only the approved ruff dev dependency and no new runtime dependencies per `plan.md`
+- [X] T016 Review the Constitution Check gates in `plan.md` after implementation
 
 ---
 

@@ -4,9 +4,9 @@ This document resolves every item that was initially unknown in `plan.md`. Each 
 
 ## Runtime and Dependencies
 
-- **Decision**: Python 3.13 (venv 3.13.5), Django 6.1.3, djangorestframework 3.18.3, django-environ 0.14.0, psycopg 3.3.9, PostgreSQL. No new dependencies.
-- **Rationale**: Confirmed from `README.md`, `requirements.txt`, `.venv/pyvenv.cfg`, and `config/settings.py`. The constitution forbids new dependencies without discussion.
-- **Alternatives considered**: Different Python/Django versions or an additional router library were rejected as unnecessary and contrary to the project constraints.
+- **Decision**: Python 3.13 (venv 3.13.5), Django 6.1.3, djangorestframework 3.18.3, django-environ 0.14.0, psycopg 3.3.9, PostgreSQL. Ruff 0.17.6 was added as a dev dependency with explicit user approval and configured in a new `pyproject.toml`.
+- **Rationale**: Confirmed from `README.md`, `requirements.txt`, `.venv/pyvenv.cfg`, and `config/settings.py`. The constitution requires discussion before new dependencies; the user approved ruff. The `RUF012` rule is ignored because Django `Meta` classes and migrations intentionally use mutable class attributes.
+- **Alternatives considered**: Different Python/Django versions, an additional router library, and new runtime dependencies were rejected as unnecessary. Skipping ruff entirely was rejected because the constitution requires formatting and linting with it.
 
 ## Data Model Shape
 
@@ -64,8 +64,8 @@ This document resolves every item that was initially unknown in `plan.md`. Each 
 
 ## Verification Approach
 
-- **Decision**: Manual end-to-end verification documented in `quickstart.md`; no automated test framework.
-- **Rationale**: The constitution states automated tests are out of scope for now.
+- **Decision**: Manual end-to-end verification documented in `quickstart.md`, plus `ruff format` and `ruff check`; no automated test framework.
+- **Rationale**: The constitution states automated tests are out of scope for now, but requires ruff for formatting and linting.
 - **Alternatives considered**: Adding pytest or a test suite was rejected because it would introduce new dependencies and work beyond this feature.
 
 ## Performance and Scale

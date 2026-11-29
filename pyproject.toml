@@ -1,0 +1,6 @@
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+# Django Meta classes and migrations intentionally use mutable class attributes.
+ignore = ["RUF012"]
