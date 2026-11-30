@@ -16,6 +16,8 @@
 - Q: How should an inventory line be connected to a product? → A: Reference existing products only.
 - Q: What should an inventory line represent? → A: One occurrence, duplicates allowed.
 - Q: Should pre-existing inventory lines be migrated into products? → A: No migration; existing line data can be discarded.
+- Q: Can a customer change which product an existing inventory line points to? → A: No; remove the line and add a new one instead.
+- Q: Where should administrators create, change, and remove catalog products? → A: The existing admin site only; the customer API is read-only for products.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -69,6 +71,7 @@ A customer adds a line to one of their inventories by choosing an existing produ
 4. **Given** a product reference that does not exist in the catalog, **When** a customer tries to add a line referencing it, **Then** the request is rejected and no line is created.
 5. **Given** an inventory belonging to another customer, **When** a customer tries to view or add lines in it, **Then** the system responds as though the inventory does not exist and nothing is changed.
 6. **Given** an inventory that already has a line for a product, **When** the owner adds another line for the same product, **Then** the second line is accepted.
+7. **Given** a line in an inventory, **When** the owner tries to change which product it points to, **Then** the change is rejected, and the customer must remove the line and add a new one to use a different product.
 
 ---
 
@@ -91,7 +94,7 @@ An administrator attempts to remove a catalog product that is still used by inve
 ### Edge Cases
 
 - What happens when a product name is missing, empty, or only whitespace? The request is rejected with a clear validation error.
-- What happens when a product name exceeds the maximum allowed length? The request is rejected with a clear validation error.
+- What happens when a product name exceeds 100 characters? The request is rejected with a clear validation error.
 - What happens when a product description is missing or empty? The request is accepted and the product is stored without a description.
 - What happens when a product price is zero? The request is accepted; only negative prices are rejected.
 - What happens when a product price has more than two decimal places? The request is rejected with a clear validation error.
@@ -100,6 +103,7 @@ An administrator attempts to remove a catalog product that is still used by inve
 - What happens when the same product is referenced by lines in multiple inventories, or by several lines in one inventory? This is allowed and expected; each line shows the product's current details.
 - What happens when an inventory is removed while its lines reference products? Its lines are removed with it; the referenced products remain in the catalog.
 - What happens when a customer references a product that is not in the catalog? The request is rejected with a clear validation error and no line is created.
+- What happens when a customer tries to change the product on an existing line? The request is rejected; to use a different product, the customer removes the line and adds a new one.
 - What happens when an unauthenticated visitor requests any product or line operation? The request is rejected.
 - What happens to inventory lines that existed before this feature? They are discarded; the feature starts with an empty catalog and no lines, and no migration is performed.
 
@@ -109,7 +113,7 @@ An administrator attempts to remove a catalog product that is still used by inve
 
 - **FR-001**: System MUST provide a product entity holding the item details that were previously stored on inventory lines: name, optional description, price, and slot count.
 - **FR-002**: System MUST maintain one shared product catalog used by all customers, rather than separate per-customer product sets.
-- **FR-003**: System MUST allow only administrators to create, change, or remove catalog products.
+- **FR-003**: System MUST allow only administrators to create, change, or remove catalog products; customer-facing product access MUST be read-only.
 - **FR-004**: System MUST allow any authenticated customer to list and view products in the shared catalog.
 - **FR-005**: System MUST validate catalog products with a non-empty name, an optional description, a non-negative price with at most two decimal places, and a whole-number slot count of at least one; the same rules MUST apply to changes.
 - **FR-006**: System MUST stop storing product details (name, description, price, slot count) on inventory lines; a line MUST obtain these details from its connected product.
@@ -124,6 +128,7 @@ An administrator attempts to remove a catalog product that is still used by inve
 - **FR-015**: System MUST prevent customers from viewing, creating, changing, or removing inventory lines in inventories they do not own, responding as if the inventory does not exist.
 - **FR-016**: System MUST require authentication for every product and line operation, reusing the existing customer authentication.
 - **FR-017**: System MUST return clear, consistent validation errors for every rejected product or line operation.
+- **FR-018**: System MUST NOT allow an existing inventory line's product to be changed; to use a different product, a customer MUST remove the line and add a new one.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -146,8 +151,8 @@ An administrator attempts to remove a catalog product that is still used by inve
 
 ## Assumptions
 
-- Product details moved off inventory lines are exactly name, description, price, and slot count; the validation rules that applied to lines continue to apply, now to catalog products.
-- "Administrator" means the project's existing privileged/staff user role; introducing a new role or permission model is out of scope. Catalog maintenance may be performed through the project's existing administrative tooling.
+- Product details moved off inventory lines are exactly name, description, price, and slot count; the validation rules that applied to lines continue to apply, now to catalog products. A product name is at most 100 characters and its description is optional and unbounded, matching the former line fields.
+- "Administrator" means the project's existing privileged/staff user role; introducing a new role or permission model is out of scope. Catalog maintenance is performed through the project's existing admin site, which already serves the staff-only administration surface.
 - Product names are not unique in the shared catalog, because the same name may legitimately describe different variants; products are identified by their own identifier.
 - Existing customer authentication and inventory behavior (title and description) are reused unchanged.
 - Inventory lines continue to be accessed through their parent inventory; a standalone cross-inventory line listing is out of scope.
