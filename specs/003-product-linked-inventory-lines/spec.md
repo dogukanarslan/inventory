@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-30
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Add a products table that connects inventory lines with products. Don't store name, price, slot, and other product related fields in inventory lines. store them in products and connect those products to lines"
 
