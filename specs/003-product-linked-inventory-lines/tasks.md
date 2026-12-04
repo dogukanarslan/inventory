@@ -29,9 +29,9 @@ Single Django project at the repository root:
 
 **Purpose**: Confirm the existing project baseline before changing the inventory domain.
 
-- [ ] T001 Verify the local Python/PostgreSQL environment, `.env`, and installed dependencies from `requirements.txt`; confirm no new dependency is required.
-- [ ] T002 [P] Review the current inventory baseline in `inventory/models.py`, `inventory/serializers.py`, `inventory/views.py`, `inventory/urls.py`, `inventory/services.py`, and `inventory/admin.py`, and confirm migrations `0001`-`0003` are applied and unmodified.
-- [ ] T003 [P] Confirm the existing ruff configuration in `pyproject.toml` and run a baseline `ruff format --check` and `ruff check`.
+- [X] T001 Verify the local Python/PostgreSQL environment, `.env`, and installed dependencies from `requirements.txt`; confirm no new dependency is required.
+- [X] T002 [P] Review the current inventory baseline in `inventory/models.py`, `inventory/serializers.py`, `inventory/views.py`, `inventory/urls.py`, `inventory/services.py`, and `inventory/admin.py`, and confirm migrations `0001`-`0003` are applied and unmodified.
+- [X] T003 [P] Confirm the existing ruff configuration in `pyproject.toml` and run a baseline `ruff format --check` and `ruff check`.
 
 ---
 
@@ -41,12 +41,12 @@ Single Django project at the repository root:
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T004 Add the `Product` model in `inventory/models.py` with `name`, `description`, `price`, `slots`, `created_at`, and `updated_at`, plus newest-first ordering, following `data-model.md` `Product.name`, `Product.description`, `Product.price`, `Product.slots`, `Product.created_at`, and `Product.updated_at`; do not add a uniqueness constraint on `name`.
-- [ ] T005 Revise `InventoryLine` in `inventory/models.py`: remove `name`, `description`, `price`, `slots`, and `unique_inventory_line_name_per_inventory`; add `product` as a `ForeignKey(Product, on_delete=PROTECT, related_name="lines")`, temporarily allowing null only so migration `0004` can be generated, while preserving `inventory` per `data-model.md` `InventoryLine.inventory`, `InventoryLine.product`, `InventoryLine.created_at`, and `InventoryLine.updated_at`.
-- [ ] T006 Generate `inventory/migrations/0004_create_product_and_reset_inventory_lines.py` with `python manage.py makemigrations inventory`, then insert a `RunPython` operation that deletes all existing `InventoryLine` rows before the old fields are removed; review that the migration creates `Product`, removes the old constraint and fields, and adds the temporary nullable product foreign key. Do not edit migrations `0001`-`0003`.
-- [ ] T007 Set the final `InventoryLine.product` field to `null=False` in `inventory/models.py`, matching `data-model.md` `InventoryLine.product`, and run `python manage.py makemigrations inventory` to generate the follow-up migration.
-- [ ] T008 Generate `inventory/migrations/0005_inventoryline_product_required.py` and review that it only makes `InventoryLine.product` non-null after migration `0004` has emptied the line table; ensure no placeholder product or default is introduced.
-- [ ] T009 Apply the migrations in `inventory/migrations/` to the local development database with `python manage.py migrate`, then run `python manage.py makemigrations --check --dry-run` and confirm the line table is empty while `Product` exists.
+- [X] T004 Add the `Product` model in `inventory/models.py` with `name`, `description`, `price`, `slots`, `created_at`, and `updated_at`, plus newest-first ordering, following `data-model.md` `Product.name`, `Product.description`, `Product.price`, `Product.slots`, `Product.created_at`, and `Product.updated_at`; do not add a uniqueness constraint on `name`.
+- [X] T005 Revise `InventoryLine` in `inventory/models.py`: remove `name`, `description`, `price`, `slots`, and `unique_inventory_line_name_per_inventory`; add `product` as a `ForeignKey(Product, on_delete=PROTECT, related_name="lines")`, temporarily allowing null only so migration `0004` can be generated, while preserving `inventory` per `data-model.md` `InventoryLine.inventory`, `InventoryLine.product`, `InventoryLine.created_at`, and `InventoryLine.updated_at`.
+- [X] T006 Generate `inventory/migrations/0004_create_product_and_reset_inventory_lines.py` with `python manage.py makemigrations inventory`, then insert a `RunPython` operation that deletes all existing `InventoryLine` rows before the old fields are removed; review that the migration creates `Product`, removes the old constraint and fields, and adds the temporary nullable product foreign key. Do not edit migrations `0001`-`0003`.
+- [X] T007 Set the final `InventoryLine.product` field to `null=False` in `inventory/models.py`, matching `data-model.md` `InventoryLine.product`, and run `python manage.py makemigrations inventory` to generate the follow-up migration.
+- [X] T008 Generate `inventory/migrations/0005_inventoryline_product_required.py` and review that it only makes `InventoryLine.product` non-null after migration `0004` has emptied the line table; ensure no placeholder product or default is introduced.
+- [X] T009 Apply the migrations in `inventory/migrations/` to the local development database with `python manage.py migrate`, then run `python manage.py makemigrations --check --dry-run` and confirm the line table is empty while `Product` exists.
 
 **Checkpoint**: The shared product schema and revised line relation exist and are migrated; user stories can now proceed.
 
@@ -60,10 +60,10 @@ Single Django project at the repository root:
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] Add `ProductSerializer` in `inventory/serializers.py` exposing `id`, `name`, `description`, `price`, `slots`, `created_at`, and `updated_at` as read-only output, following `data-model.md` `Product.id`, `Product.name`, `Product.description`, `Product.price`, `Product.slots`, `Product.created_at`, and `Product.updated_at`.
-- [ ] T011 [US1] Add `ProductViewSet` in `inventory/views.py` as a `ReadOnlyModelViewSet` using `Product.objects.all()` and `ProductSerializer`; rely on the existing default `IsAuthenticated` permission and do not add write methods.
-- [ ] T012 [US1] Create `inventory/product_urls.py` with a `SimpleRouter` registering `""` to the read-only `ProductViewSet` with basename `product`, and include it at `path("products/", include("inventory.product_urls"))` in `config/urls.py`.
-- [ ] T013 [US1] Validate the catalog behavior using `quickstart.md` scenarios 2-4: list and retrieve a seeded product, reject unauthenticated reads, and confirm customer write attempts to `/products/` return 405.
+- [X] T010 [US1] Add `ProductSerializer` in `inventory/serializers.py` exposing `id`, `name`, `description`, `price`, `slots`, `created_at`, and `updated_at` as read-only output, following `data-model.md` `Product.id`, `Product.name`, `Product.description`, `Product.price`, `Product.slots`, `Product.created_at`, and `Product.updated_at`.
+- [X] T011 [US1] Add `ProductViewSet` in `inventory/views.py` as a `ReadOnlyModelViewSet` using `Product.objects.all()` and `ProductSerializer`; rely on the existing default `IsAuthenticated` permission and do not add write methods.
+- [X] T012 [US1] Create `inventory/product_urls.py` with a `SimpleRouter` registering `""` to the read-only `ProductViewSet` with basename `product`, and include it at `path("products/", include("inventory.product_urls"))` in `config/urls.py`.
+- [X] T013 [US1] Validate the catalog behavior using `quickstart.md` scenarios 2-4: list and retrieve a seeded product, reject unauthenticated reads, and confirm customer write attempts to `/products/` return 405.
 
 **Checkpoint**: User Story 1 is independently functional; the catalog is browsable and read-only for customers.
 
@@ -77,8 +77,8 @@ Single Django project at the repository root:
 
 ### Implementation for User Story 2
 
-- [ ] T014 [P] [US2] Register `Product` in `inventory/admin.py` with a `ProductAdmin` that exposes `name`, `price`, `slots`, and timestamps in the list view and supports searching by name, following `data-model.md` `Product.name`, `Product.price`, and `Product.slots`; rely on Django admin's staff-only permissions.
-- [ ] T015 [US2] Validate catalog maintenance using `quickstart.md` scenarios 1, 3, and 5: add and change products in admin, confirm duplicate names and a zero price are accepted, confirm invalid names/prices/slot counts are rejected, and confirm non-administrators cannot write through `/products/`.
+- [X] T014 [P] [US2] Register `Product` in `inventory/admin.py` with a `ProductAdmin` that exposes `name`, `price`, `slots`, and timestamps in the list view and supports searching by name, following `data-model.md` `Product.name`, `Product.price`, and `Product.slots`; rely on Django admin's staff-only permissions.
+- [X] T015 [US2] Validate catalog maintenance using `quickstart.md` scenarios 1, 3, and 5: add and change products in admin, confirm duplicate names and a zero price are accepted, confirm invalid names/prices/slot counts are rejected, and confirm non-administrators cannot write through `/products/`.
 
 **Checkpoint**: User Story 2 is independently functional; administrators can maintain the shared catalog.
 
@@ -92,12 +92,12 @@ Single Django project at the repository root:
 
 ### Implementation for User Story 3
 
-- [ ] T016 [US3] Revise `InventoryLineSerializer` in `inventory/serializers.py` to expose a nested read-only `product` using `ProductSerializer` and a write-only required `product_id` backed by a product queryset with a clear "Product does not exist." error, following `data-model.md` `InventoryLine.product`; remove the obsolete line-name validation and keep `InventorySerializer.lines` wired to the revised serializer while leaving `Inventory.title`, `Inventory.description`, `Inventory.owner`, `Inventory.created_at`, and `Inventory.updated_at` unchanged.
-- [ ] T017 [US3] Update `InventoryLineViewSet` in `inventory/views.py` to use `select_related("product")` for line querysets and remove the obsolete serializer context that existed only for line-name uniqueness validation.
-- [ ] T018 [US3] Update `InventoryViewSet.get_queryset` in `inventory/views.py` to prefetch lines with their products so inventory responses include nested product details without per-line queries.
-- [ ] T019 [US3] Restrict `inventory/urls.py` so line list supports only `GET` and `POST` and line detail supports only `GET` and `DELETE`; do not map `PUT` or `PATCH`.
-- [ ] T020 [US3] Remove the obsolete `line_name_exists` helper from `inventory/services.py` and clean up any now-unused imports in the inventory app.
-- [ ] T021 [US3] Validate product-linked lines using `quickstart.md` scenarios 7-13: create and view lines, confirm nested product details, allow duplicate product lines, reject an unknown `product_id`, confirm PUT/PATCH returns 405, and confirm ownership isolation returns 404.
+- [X] T016 [US3] Revise `InventoryLineSerializer` in `inventory/serializers.py` to expose a nested read-only `product` using `ProductSerializer` and a write-only required `product_id` backed by a product queryset with a clear "Product does not exist." error, following `data-model.md` `InventoryLine.product`; remove the obsolete line-name validation and keep `InventorySerializer.lines` wired to the revised serializer while leaving `Inventory.title`, `Inventory.description`, `Inventory.owner`, `Inventory.created_at`, and `Inventory.updated_at` unchanged.
+- [X] T017 [US3] Update `InventoryLineViewSet` in `inventory/views.py` to use `select_related("product")` for line querysets and remove the obsolete serializer context that existed only for line-name uniqueness validation.
+- [X] T018 [US3] Update `InventoryViewSet.get_queryset` in `inventory/views.py` to prefetch lines with their products so inventory responses include nested product details without per-line queries.
+- [X] T019 [US3] Restrict `inventory/urls.py` so line list supports only `GET` and `POST` and line detail supports only `GET` and `DELETE`; do not map `PUT` or `PATCH`.
+- [X] T020 [US3] Remove the obsolete `line_name_exists` helper from `inventory/services.py` and clean up any now-unused imports in the inventory app.
+- [X] T021 [US3] Validate product-linked lines using `quickstart.md` scenarios 7-13: create and view lines, confirm nested product details, allow duplicate product lines, reject an unknown `product_id`, confirm PUT/PATCH returns 405, and confirm ownership isolation returns 404.
 
 **Checkpoint**: User Story 3 is independently functional; inventories show product-linked lines with current catalog details.
 
@@ -111,8 +111,8 @@ Single Django project at the repository root:
 
 ### Implementation for User Story 4
 
-- [ ] T022 [US4] Override `ProductAdmin.get_deleted_objects` in `inventory/admin.py` to add an explicit error message when its `protected` result is non-empty, while keeping `InventoryLine.product` deletion protection from `data-model.md` `InventoryLine.product`; do not introduce cascade or null behavior.
-- [ ] T023 [US4] Validate deletion safety using `quickstart.md` scenarios 14-17: confirm a referenced product is refused with the protected-lines message, an unreferenced product can be removed, deleting a line or inventory leaves products intact, and no inventory displays a line pointing at a missing product.
+- [X] T022 [US4] Override `ProductAdmin.get_deleted_objects` in `inventory/admin.py` to add an explicit error message when its `protected` result is non-empty, while keeping `InventoryLine.product` deletion protection from `data-model.md` `InventoryLine.product`; do not introduce cascade or null behavior.
+- [X] T023 [US4] Validate deletion safety using `quickstart.md` scenarios 14-17: confirm a referenced product is refused with the protected-lines message, an unreferenced product can be removed, deleting a line or inventory leaves products intact, and no inventory displays a line pointing at a missing product.
 
 **Checkpoint**: User Story 4 is independently functional; product removal cannot corrupt any customer's inventory.
 
@@ -122,11 +122,11 @@ Single Django project at the repository root:
 
 **Purpose**: Final cleanup and end-to-end verification across all stories.
 
-- [ ] T024 [P] Run `ruff format` and `ruff check` across `inventory/` and `config/`, and fix any formatting or lint issues.
-- [ ] T025 [P] Review `inventory/migrations/0004_create_product_and_reset_inventory_lines.py` and `inventory/migrations/0005_inventoryline_product_required.py`; confirm migrations `0001`-`0003` are untouched and `python manage.py makemigrations --check --dry-run` reports no pending changes.
-- [ ] T026 [P] Confirm `requirements.txt` has no new dependencies and `config/settings.py` authentication/permission settings remain unchanged; remove any unused imports introduced during implementation.
-- [ ] T027 Run the full `quickstart.md` validation scenarios 1-19 end to end, including the destructive-migration warning, catalog maintenance, line linking, ownership isolation, and deletion behavior.
-- [ ] T028 [P] Spot-check query behavior in `inventory/views.py` to confirm product and inventory-line reads use `select_related`/`prefetch_related` and do not issue per-line product queries.
+- [X] T024 [P] Run `ruff format` and `ruff check` across `inventory/` and `config/`, and fix any formatting or lint issues.
+- [X] T025 [P] Review `inventory/migrations/0004_create_product_and_reset_inventory_lines.py` and `inventory/migrations/0005_inventoryline_product_required.py`; confirm migrations `0001`-`0003` are untouched and `python manage.py makemigrations --check --dry-run` reports no pending changes.
+- [X] T026 [P] Confirm `requirements.txt` has no new dependencies and `config/settings.py` authentication/permission settings remain unchanged; remove any unused imports introduced during implementation.
+- [X] T027 Run the full `quickstart.md` validation scenarios 1-19 end to end, including the destructive-migration warning, catalog maintenance, line linking, ownership isolation, and deletion behavior.
+- [X] T028 [P] Spot-check query behavior in `inventory/views.py` to confirm product and inventory-line reads use `select_related`/`prefetch_related` and do not issue per-line product queries.
 
 ---
 

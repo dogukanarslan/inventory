@@ -1,13 +1,12 @@
 from rest_framework.exceptions import ValidationError
-from rest_framework.serializers import ModelSerializer
+from rest_framework.serializers import ModelSerializer, PrimaryKeyRelatedField
 
-from inventory.models import Inventory, InventoryLine
-from inventory.services import line_name_exists
+from inventory.models import Inventory, InventoryLine, Product
 
 
-class InventoryLineSerializer(ModelSerializer):
+class ProductSerializer(ModelSerializer):
     class Meta:
-        model = InventoryLine
+        model = Product
         fields = [
             "id",
             "name",
@@ -17,22 +16,22 @@ class InventoryLineSerializer(ModelSerializer):
             "created_at",
             "updated_at",
         ]
+        read_only_fields = fields
+
+
+class InventoryLineSerializer(ModelSerializer):
+    product = ProductSerializer(read_only=True)
+    product_id = PrimaryKeyRelatedField(
+        queryset=Product.objects.all(),
+        source="product",
+        write_only=True,
+        error_messages={"does_not_exist": "Product does not exist."},
+    )
+
+    class Meta:
+        model = InventoryLine
+        fields = ["id", "product", "product_id", "created_at", "updated_at"]
         read_only_fields = ["created_at", "updated_at"]
-
-    def validate_name(self, value):
-        name = value.strip()
-        if not name:
-            raise ValidationError("Name must not be empty.")
-
-        inventory = self.context.get("inventory")
-        if inventory is not None and line_name_exists(
-            inventory, name, exclude_pk=getattr(self.instance, "pk", None)
-        ):
-            raise ValidationError(
-                "You already have a line with this name in this inventory."
-            )
-
-        return value
 
 
 class InventorySerializer(ModelSerializer):
